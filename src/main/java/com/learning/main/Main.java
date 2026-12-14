@@ -12,7 +12,7 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		Employee e = new Employee("Abhishek", "Male", 60000);
+		Employee e = new Employee("Puneet", "Male", 60000);
 
 
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
