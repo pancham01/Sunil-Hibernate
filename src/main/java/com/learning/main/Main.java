@@ -16,8 +16,7 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		Employee e = new Employee("Vinod", "Male", 60000);
-
+		Employee e = new Employee("Rinki", "Female", 60000);
 
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
@@ -29,7 +28,7 @@ public class Main {
 
 		transaction.commit();
 		
-		
+		sessionFactory.close();
 		
 	}
 
