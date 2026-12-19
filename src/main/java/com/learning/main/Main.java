@@ -16,20 +16,28 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		Employee e = new Employee("Rinki", "Female", 60000);
+		Employee e = new Employee();
 
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
 		Session session = sessionFactory.openSession();
-		
+
 		Transaction transaction = session.beginTransaction();
 
 		session.persist(e);
+		
+//		transaction.commit();
+		
+		Employee employee = session.find(Employee.class, 11);
 
-		transaction.commit();
+		System.out.println(employee);
 		
+//		session.load(e, 1);
+//
+//		System.out.println(e);
+
 		sessionFactory.close();
-		
+
 	}
 
 }
