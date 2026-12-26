@@ -1,20 +1,24 @@
 package com.learning.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Employee {
 
 	@Id
-//	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String name, gender;
 	private int salary;
 
-	@OneToOne
-	private Address address;
+	@OneToMany(mappedBy = "employee")
+	private List<Address> address;
 
 	public Employee() {
 		super();
@@ -27,11 +31,11 @@ public class Employee {
 		this.salary = salary;
 	}
 
-	public Address getAddress() {
+	public List<Address> getAddress() {
 		return address;
 	}
 
-	public void setAddress(Address address) {
+	public void setAddress(List<Address> address) {
 		this.address = address;
 	}
 
